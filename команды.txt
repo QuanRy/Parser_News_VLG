@@ -1,0 +1,4 @@
+// Обновить pip и активировать .venv
+python -m venv .venv
+
+source .venv/bin/activate
