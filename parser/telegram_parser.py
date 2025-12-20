@@ -1,8 +1,9 @@
 from telethon import TelegramClient
-from telethon.tl.types import MessageMediaPhoto
 from datetime import timezone
 import json
 import os
+import asyncio
+import random
 from dotenv import load_dotenv
 
 # Загружаем данные из .env
@@ -26,12 +27,15 @@ async def parse_channel(channel_username: str, limit=10):
             "post_id": message.id,
             "date": message.date.astimezone(timezone.utc).isoformat(),
             "text": message.text,
-            "has_media": False,        # оставляем для совместимости структуры JSON
+            "has_media": False,        # для совместимости структуры JSON
             "media_files": [],         # пустой список
             "post_url": f"https://t.me/{channel_username}/{message.id}"
         }
 
         posts.append(post)
+
+        # 🔹 пауза, чтобы снизить нагрузку на сервер
+        await asyncio.sleep(random.uniform(0.1, 0.3))  # 100-300 мс
 
     await client.disconnect()
     return posts
