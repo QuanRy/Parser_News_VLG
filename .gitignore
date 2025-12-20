@@ -46,3 +46,10 @@ wheels/
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+# Config files for TG API
+.env
+*.session
+
+# Telegram media - исключает попадание картинок в гитхаб 
+media/

@@ -1,4 +1,21 @@
 // Обновить pip и активировать .venv
 python -m venv .venv
 
-source .venv/bin/activate
+.venv\Scripts\activate
+
+python -m pip install --upgrade pip
+
+
+
+// Команды для гита 
+
+git init
+git branch -M main
+git remote add origin https://github.com/QuanRy/Parser_News_VLG.git
+git add .
+git commit -m "Выгрузка стартовых затычек в ветку main"
+
+
+// Установка зависимостей 
+pip install telethon python-dotenv
+
